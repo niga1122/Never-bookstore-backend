@@ -13,7 +13,13 @@ const orderRoutes = require('./routes/orders');
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://agreeable-island-0543deb00.7.azurestaticapps.net',
+    'http://localhost:5000'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
